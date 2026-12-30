@@ -1,0 +1,11 @@
+=== Task 02: SMP Topology Inspection ===
+Online CPUs (nproc): 4
+Architecture:                            x86_64
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.10GHz
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+--- Kernel SMP Check ---
+#1 SMP PREEMPT_DYNAMIC @1795419406

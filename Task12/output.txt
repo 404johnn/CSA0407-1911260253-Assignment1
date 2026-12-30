@@ -1,0 +1,26 @@
+=== Task 12: Validate Dockerfile & Cloud Architecture YAML ===
+--- Dockerfile Directives ---
+FROM ubuntu:24.04 AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+WORKDIR /src
+COPY Task09/mem_hierarchy.c /src/service_check.c
+RUN gcc -std=c11 -Wall -Wextra -O2 /src/service_check.c -o /src/service_check
+FROM ubuntu:24.04 AS runtime
+RUN groupadd --system metro && useradd --system --gid metro --no-create-home metro
+COPY --from=builder /src/service_check /usr/local/bin/service_check
+USER metro
+ENV SERVICE_ZONE=cloud-ticketing
+ENV MTLS_REQUIRED=true
+ENV READ_ONLY_ROOTFS=true
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
+ENTRYPOINT ["/usr/local/bin/service_check"]
+
+--- Security Hardening Checks ---
+  [PASS] Non-root user configured (USER metro)
+  [PASS] mTLS enforced
+  [PASS] Read-only rootfs flag set
+  [PASS] Rail signaling zone isolated from public internet
+  [PASS] Type-1 hypervisor partitioning specified
+
+--- Docker CLI Version ---
+Docker version 29.10.0, build fdd4b8e

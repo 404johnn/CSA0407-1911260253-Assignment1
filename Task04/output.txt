@@ -1,0 +1,21 @@
+=== Task 04: OS Services & Isolation Check ===
+--- Current Process Identity (UID/GID isolation) ---
+uid=1001(user) gid=1001(user) groups=1001(user),27(sudo),990(docker)
+--- Linux Security Modules (LSM) ---
+lockdown,capability
+--- Process Capability & Seccomp Status ---
+Name:	grep
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+CapEff:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+--- Virtual Address Space Mapping (sample) ---
+55e723006000-55e723008000 r--p 00000000 00:17 1115154                    /usr/bin/head
+55e723008000-55e72300e000 r-xp 00002000 00:17 1115154                    /usr/bin/head
+55e72300e000-55e723010000 r--p 00008000 00:17 1115154                    /usr/bin/head
+55e723010000-55e723011000 r--p 00009000 00:17 1115154                    /usr/bin/head
+55e723011000-55e723012000 rw-p 0000a000 00:17 1115154                    /usr/bin/head
+55e75f985000-55e75f9a6000 rw-p 00000000 00:00 0                          [heap]
+7f78f9c7c000-7f78f9f67000 r--p 00000000 00:17 1226401                    /usr/lib/locale/locale-archive
+7f78f9f67000-7f78f9f6a000 rw-p 00000000 00:00 0 

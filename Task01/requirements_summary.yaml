@@ -1,0 +1,59 @@
+task: Task01
+title: Requirements Evaluation for Smart Metro Rail Network
+environments:
+  - name: On-board Train-Control Unit
+    safety_criticality: primary
+    ranked_requirements:
+      - "Response time (<= 5 ms brake)"
+      - "Reliability / fault tolerance"
+      - "Security / integrity"
+      - "Throughput"
+      - "Battery / power hold-up"
+  - name: Control-Room Server
+    safety_criticality: primary
+    ranked_requirements:
+      - "Reliability / zero-downtime HA"
+      - "Security & auditability"
+      - "Response time (real-time telemetry)"
+      - "Throughput"
+      - "Battery (datacenter UPS)"
+  - name: Inter-Line Data Link
+    safety_criticality: primary
+    ranked_requirements:
+      - "Security / authenticity"
+      - "Reliability / delivery guarantees"
+      - "Response time (handoffs)"
+      - "Throughput"
+      - "Battery"
+  - name: CCTV Analytics Server
+    safety_criticality: secondary
+    ranked_requirements:
+      - "Throughput (600 -> 2,400 streams)"
+      - "Reliability / graceful degradation"
+      - "Security"
+      - "Response time (soft real-time)"
+      - "Battery"
+  - name: Ticket-Vending Kiosks
+    safety_criticality: financial
+    ranked_requirements:
+      - "Security (card/PCI isolation)"
+      - "Reliability / recovery"
+      - "Response time (touch UI)"
+      - "Throughput"
+      - "Battery (mains-powered)"
+  - name: Staff Handhelds
+    safety_criticality: operational
+    ranked_requirements:
+      - "Battery (>= 10-hour shift)"
+      - "Reliability"
+      - "Security (MDM/auth)"
+      - "Response time (interactive)"
+      - "Throughput"
+  - name: Platform Displays
+    safety_criticality: secondary
+    ranked_requirements:
+      - "Reliability / watchdog recovery"
+      - "Response time (arrival updates)"
+      - "Security (anti-spoofing)"
+      - "Throughput"
+      - "Battery (mains-powered)"

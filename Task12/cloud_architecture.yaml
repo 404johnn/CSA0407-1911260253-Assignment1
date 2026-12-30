@@ -1,0 +1,35 @@
+task: Task12
+title: Driverless Metro & Cloud Ticketing Redesigned Architecture
+decision: "MODIFY & PARTIALLY REDESIGN"
+zones:
+  onboard_driverless_train:
+    hypervisor: "Type-1 Safety-Certified Hypervisor"
+    partitions:
+      - name: autonomous_driving_and_braking
+        os: "Certified Hard RTOS Microkernel (QNX)"
+        deadline: "<= 5 ms"
+        network_access: "Safety bus only"
+      - name: authenticated_radio_signaling
+        os: "Hardened RTOS Partition"
+        security: "mTLS + cryptographic signing"
+      - name: passenger_infotainment
+        os: "Isolated Embedded Linux Guest"
+        fault_domain: "Cannot preempt safety partitions"
+  internal_rail_control_zone:
+    network: "Air-gapped OT cluster"
+    os: "Clustered Modular Linux (Active Fail-Over)"
+    workload: "Real-time rail signaling and telemetry"
+    public_internet: false
+  cloud_ticketing_and_analytics_zone:
+    network: "Multi-tenant distributed cloud behind API Gateway"
+    security: "mTLS, RBAC, encrypted PII at rest and in transit"
+    partner_lines: 5
+    services:
+      - name: mobile-ticketing-api
+        replicas: 3
+        scaling: "elastic (HPA)"
+        run_as_non_root: true
+        read_only_root_filesystem: true
+      - name: shared-analytics-pipeline
+        replicas: 5
+        workload: "5-line anonymized ridership and fare analytics"

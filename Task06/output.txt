@@ -1,0 +1,21 @@
+=== Task 06: Compile & Run run_jobs.c ===
+$ gcc -std=c11 -Wall -Wextra -pthread run_jobs.c -o run_jobs
+$ ./run_jobs
+job A: exited with status 0
+job B: exited with status 7
+job C: killed by signal 9
+
+=== strace -f -e trace=clone,execve,wait4,kill ./run_jobs (summary) ===
+strace: Process 3293 attached
+job A: exited with status 0
+strace: Process 3294 attached
+job B: exited with status 7
+strace: Process 3295 attached
+job C: killed by signal 9
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 91.18    0.002647         882         3           wait4
+  8.82    0.000256           6        39        36 execve
+  0.00    0.000000           0         3           clone
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.002903          64        45        36 total

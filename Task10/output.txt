@@ -1,0 +1,47 @@
+=== Task 10: Compile & Run Syscall Benchmarks ===
+--- Compiling count_log_8 (BUF_SIZE=8) ---
+buf=8 -> lines 5, bytes 69, read() calls 10
+strace -c -e trace=read ./count_log_8:
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000072           6        11           read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000072           6        11           total
+
+--- Compiling count_log_64 (BUF_SIZE=64) ---
+buf=64 -> lines 5, bytes 69, read() calls 3
+strace -c -e trace=read ./count_log_64:
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+  0.00    0.000000           0         4           read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000000           0         4           total
+
+--- Compiling count_log_4096 (BUF_SIZE=4096) ---
+buf=4096 -> lines 5, bytes 69, read() calls 2
+strace -c -e trace=read ./count_log_4096:
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+  0.00    0.000000           0         3           read
+------ ----------- ----------- --------- --------- ----------------
+100.00    0.000000           0         3           total
+
+--- Compiling micro-benchmarks ---
+
+--- time ./bench_getpid (1,000,000 getpid() calls) ---
+bench_getpid: 1,000,000 calls done (last pid=3394)
+real 0.07
+user 0.03
+sys 0.04
+
+--- time ./bench_func (1,000,000 C function calls) ---
+bench_func: 1,000,000 calls done (acc=1000000)
+real 0.00
+user 0.00
+sys 0.00
+
+--- time ./bench_fork (1,000 fork() + waitpid() calls) ---
+bench_fork: 1,000 fork()+waitpid() calls done
+real 0.22
+user 0.09
+sys 0.13

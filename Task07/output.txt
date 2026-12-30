@@ -1,0 +1,27 @@
+=== Task 07: System Programs & Boot Sequence Inspection ===
+--- Key System Programs ---
+  cp               -> /usr/bin/cp
+  ls               -> /usr/bin/ls
+  ps               -> /usr/bin/ps
+  top              -> /usr/bin/top
+  dmesg            -> /usr/bin/dmesg
+  sed              -> /usr/bin/sed
+  gcc              -> /usr/bin/gcc
+  python3          -> /opt/pyenv/shims/python3
+  ld               -> /usr/bin/ld
+  curl             -> /usr/bin/curl
+  ssh              -> /usr/bin/ssh
+  systemd-analyze  -> /usr/bin/systemd-analyze
+--- PID 1 Process ---
+systemd
+--- Kernel Command Line ---
+console=hvc0 ro ip=192.168.0.2::192.168.0.1:255.255.255.252::eth0:off
+--- Boot Timing (systemd-analyze) ---
+Startup finished in 2.083s (kernel) + 1.589s (userspace) = 3.672s 
+multi-user.target reached after 1.552s in userspace.
+--- Kernel Ring Buffer (dmesg head) ---
+[    0.000000] Linux version 6.18.65 (gcc (GCC) 16.2.0, GNU ld (GNU Binutils) 2.46) #1 SMP PREEMPT_DYNAMIC @1795419406
+[    0.000000] Command line: console=hvc0 ro ip=192.168.0.2::192.168.0.1:255.255.255.252::eth0:off
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000bfffffff] usable

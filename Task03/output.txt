@@ -1,0 +1,9 @@
+=== Task 03: Linux Modular Kernel Inspection ===
+Linux ubuntu 6.18.65 #1 SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux
+--- Loadable Kernel Modules (/proc/modules) ---
+/proc/modules not readable in this environment
+--- Kernel Module Tools ---
+lsmod: not installed
+modinfo: not installed
+insmod: not installed
+modprobe: not installed

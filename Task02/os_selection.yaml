@@ -1,0 +1,33 @@
+task: Task02
+title: Operating System Type Selection
+selections:
+  train_control_unit:
+    os_type: "Hard Real-Time Embedded OS"
+    rejected:
+      - "Desktop/General-purpose (unbounded jitter)"
+      - "Soft RTOS (no hard safety deadline guarantee)"
+  platform_displays:
+    os_type: "Embedded OS (Soft RTOS / stripped Linux)"
+    rejected:
+      - "Full Desktop OS (bloated, slow reboot recovery)"
+  ticket_vending_kiosks:
+    os_type: "Hardened Embedded OS (Linux kiosk)"
+    rejected:
+      - "Unmanaged Desktop OS (wider PCI attack surface)"
+  staff_handhelds:
+    os_type: "Handheld / Mobile OS"
+    rejected:
+      - "Desktop OS (poor battery management)"
+  control_room_server:
+    os_type: "Clustered OS with Fail-Over"
+    rejected:
+      - "Standalone single server (single point of failure)"
+  cctv_analytics_server:
+    os_type: "Multiprocessor OS (SMP)"
+    rejected:
+      - "Asymmetric MP (bottlenecks one scheduler CPU)"
+      - "Single-core embedded (cannot sustain 600-2,400 feeds)"
+  inter_line_data_link:
+    os_type: "Distributed OS / Message Middleware"
+    rejected:
+      - "Standalone server (cannot coordinate 3-5 metro lines)"

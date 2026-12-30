@@ -1,0 +1,31 @@
+task: Task03
+title: Operating System Structure Evaluation
+structures:
+  - name: Simple / Monolithic
+    reliability: Low
+    performance: High
+    ease_of_updating: Low
+    examples: ["Traditional Unix"]
+  - name: Layered
+    reliability: High
+    performance: Medium-Low
+    ease_of_updating: Medium
+    examples: ["THE", "experimental OSes"]
+  - name: Microkernel
+    reliability: Very High
+    performance: Medium
+    ease_of_updating: High
+    examples: ["QNX", "L4", "Mach"]
+  - name: Modular (LKM)
+    reliability: Medium-High
+    performance: High
+    ease_of_updating: High
+    examples: ["Linux"]
+  - name: Hybrid
+    reliability: Medium-High
+    performance: High
+    ease_of_updating: Medium-High
+    examples: ["Windows", "macOS"]
+recommended:
+  train_control_unit: "Microkernel (QNX)"
+  control_room_server: "Modular Monolithic (Linux with LKMs)"

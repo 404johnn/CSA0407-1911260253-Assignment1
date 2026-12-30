@@ -1,0 +1,66 @@
+task: Task04
+title: OS Services Matrix
+services:
+  user_interface_gui:
+    train_control: Exclude
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Minimal
+    cctv: Minimal
+  program_execution:
+    train_control: Include
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Include
+    cctv: Include
+  io_operations:
+    train_control: Include
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Include
+    cctv: Include
+  file_systems:
+    train_control: "Minimal / RO"
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Minimal
+    cctv: Include
+  communications:
+    train_control: Include
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Include
+    cctv: Include
+  error_detection:
+    train_control: Include
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Include
+    cctv: Include
+  resource_allocation:
+    train_control: "Include (RT)"
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Minimal
+    cctv: Include
+  accounting_logging:
+    train_control: Minimal
+    control_room: Include
+    kiosks: Include
+    handhelds: Minimal
+    displays: Minimal
+    cctv: Include
+  protection_security:
+    train_control: Include
+    control_room: Include
+    kiosks: Include
+    handhelds: Include
+    displays: Include
+    cctv: Include

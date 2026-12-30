@@ -1,0 +1,12 @@
+=== Task 09: Compile & Run mem_hierarchy.c ===
+$ gcc -std=c11 -Wall -Wextra -pthread mem_hierarchy.c -o mem_hierarchy
+$ ./mem_hierarchy
+case A: cache 90.0%, memory 99.00% -> 110.800 ns
+case B: cache 98.0%, memory 99.90% -> 4.978 ns
+case C: cache 99.0%, memory 99.99% -> 2.090 ns
+
+=== Host CPU Cache Sizes ===
+L1d cache:                               96 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                4 MiB (2 instances)
+L3 cache:                                260 MiB (1 instance)

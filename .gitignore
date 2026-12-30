@@ -1,0 +1,15 @@
+# Compiled binaries
+Task05/count_log
+Task06/run_jobs
+Task09/mem_hierarchy
+Task10/count_log_8
+Task10/count_log_64
+Task10/count_log_4096
+Task10/bench_getpid
+Task10/bench_func
+Task10/bench_fork
+
+# Temporary files
+*.o
+events.log
+__pycache__/

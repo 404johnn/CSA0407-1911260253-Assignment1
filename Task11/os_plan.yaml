@@ -1,0 +1,32 @@
+task: Task11
+title: Recommended Smart Metro Operating-System Plan
+scale_target: "1 -> 5 lines (40 -> 130+ trains, 600 -> 2,400 CCTV streams)"
+environments:
+  - name: Train-Control Unit
+    os_type_and_structure: "Hard RTOS, Microkernel (QNX)"
+    protection_and_io: "MMU isolation, interrupt-driven, watchdog"
+    scalability: "Identical per train (40 -> 130+)"
+  - name: Control-Room Server
+    os_type_and_structure: "Clustered Modular Linux"
+    protection_and_io: "Active fail-over, RBAC, DMA"
+    scalability: "Add cluster nodes horizontally"
+  - name: CCTV Analytics
+    os_type_and_structure: "SMP Modular Linux"
+    protection_and_io: "Isolated workers, DMA + RAID/SSD"
+    scalability: "Add SMP nodes per camera batch"
+  - name: Ticket Kiosks
+    os_type_and_structure: "Hardened Embedded Linux"
+    protection_and_io: "AppArmor/SELinux, TLS, encrypted daemon"
+    scalability: "Centralized signed updates"
+  - name: Staff Handhelds
+    os_type_and_structure: "Mobile OS"
+    protection_and_io: "MDM, app sandboxing, aggressive suspend"
+    scalability: "Standard fleet rollout"
+  - name: Platform Displays
+    os_type_and_structure: "Lean Embedded OS"
+    protection_and_io: "Read-only rootfs, hardware watchdog"
+    scalability: "Pull-based pub/sub scaling"
+  - name: Inter-Line Link
+    os_type_and_structure: "Distributed Middleware / Linux"
+    protection_and_io: "mTLS, signed messages, redundant links"
+    scalability: "Topic/partition scaling (5 lines)"

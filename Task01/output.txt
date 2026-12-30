@@ -1,0 +1,13 @@
+=== Task 01: Host Environment Inspection ===
+--- OS Release ---
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION="24.04.5 LTS (Noble Numbat)"
+ID=ubuntu
+--- Kernel ---
+Linux 6.18.65 x86_64 GNU/Linux
+--- CPU & Memory ---
+CPU Cores: 4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       539Mi        15Gi        14Mi        57Mi        15Gi
+--- Compiler ---
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

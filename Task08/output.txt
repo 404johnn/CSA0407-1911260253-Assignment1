@@ -1,0 +1,18 @@
+=== Task 08: CPU Protection, Modes & Interrupts Check ===
+--- CPU Protection & Virtualization Flags ---
+apic lm nx pae pge pse smap smep tsc 
+--- Page Size (MMU paging unit) ---
+PAGE_SIZE: 4096 bytes
+--- Hardware Interrupt Snapshot (/proc/interrupts) ---
+           CPU0       CPU1       CPU2       CPU3       
+ 25:          0          0          0          0  IO-APIC  13-edge      ACPI:Ged
+ 26:          0          0          0          0 PCI-MSIX-0000:00:05.0   0-edge      virtio4-config
+ 27:          0          0          0          0 PCI-MSIX-0000:00:05.0   1-edge      virtio4-hiprio
+ 28:          0          0          0        137 PCI-MSIX-0000:00:05.0   2-edge      virtio4-requests.0
+ 29:          0          0          0          0 PCI-MSIX-0000:00:08.0   0-edge      virtio7-config
+ 30:          0          0          0          0 PCI-MSIX-0000:00:08.0   1-edge      virtio7-inflate
+ 31:          0          0          0          0 PCI-MSIX-0000:00:08.0   2-edge      virtio7-deflate
+ 32:          0          0          0          0 PCI-MSIX-0000:00:08.0   3-edge      virtio7-stats
+ 33:          0          0          0        123 PCI-MSIX-0000:00:08.0   4-edge      virtio7-reporting_vq
+--- Timer Clocksource ---
+tsc
